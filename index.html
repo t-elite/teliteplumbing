@@ -3,83 +3,257 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>T Elite Plumbing | Fast & Local Plumbing Services</title>
+    <title>T-Elite Plumbing | Custom Homes, Remodels & Quality Plumbing</title>
+    <meta name="description" content="T-Elite Plumbing specializes in custom homes, new construction, core drilling, water softeners, water heaters, and comprehensive plumbing services.">
     <style>
-        :root { --primary: #0056b3; --accent: #28a745; --dark: #1a1a1a; --light: #f8f9fa; }
-        body { font-family: system-ui, -apple-system, sans-serif; margin: 0; color: #333; line-height: 1.6; }
-        header { background: var(--dark); color: #fff; padding: 1rem 5%; text-align: center; }
-        .hero { background: var(--primary); color: white; padding: 3rem 5%; text-align: center; }
-        .hero h1 { margin: 0 0 10px 0; font-size: 2.2rem; }
-        .btn-call { display: inline-block; background: var(--accent); color: white; padding: 1rem 2rem; font-size: 1.25rem; font-weight: bold; text-decoration: none; border-radius: 8px; margin-top: 1rem; }
-        .container { padding: 2rem 5%; max-width: 900px; margin: auto; }
-        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
-        .card { background: var(--light); padding: 1.5rem; border-radius: 8px; border-left: 5px solid var(--primary); }
+        :root {
+            --primary: #1b365d;
+            --primary-dark: #0f223d;
+            --secondary: #1a1a1a;
+            --accent: #2b6cb0;
+            --light-bg: #f8fafc;
+            --card-border: #e2e8f0;
+            --text-main: #334155;
+            --text-dark: #0f172a;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, -apple-system, sans-serif; color: var(--text-main); line-height: 1.6; background-color: #fff; }
+        
+        /* Top Utility Bar */
+        .top-bar { background: var(--secondary); color: #94a3b8; padding: 0.6rem 5%; font-size: 0.9rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+        .top-bar span { color: #fff; font-weight: 600; }
+
+        /* Main Header & Nav */
+        header { background: #ffffff; border-bottom: 1px solid var(--card-border); padding: 0.8rem 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+        .logo-container { display: flex; align-items: center; gap: 15px; }
+        .logo-img { max-height: 65px; width: auto; object-fit: contain; }
+        .brand-title { font-size: 1.5rem; font-weight: 800; color: var(--text-dark); letter-spacing: -0.5px; }
+        .brand-subtitle { font-size: 0.8rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Buttons */
+        .nav-links { display: flex; gap: 1rem; align-items: center; }
+        .btn { display: inline-block; padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 700; text-decoration: none; transition: all 0.2s ease; cursor: pointer; text-align: center; }
+        .btn-primary { background: var(--primary); color: #fff; border: none; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-outline { border: 2px solid var(--primary); color: var(--primary); background: transparent; }
+        .btn-outline:hover { background: var(--primary); color: #fff; }
+
+        /* Hero Banner */
+        .hero { background: linear-gradient(135deg, rgba(15,23,42,0.92), rgba(27,54,93,0.88)), url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat; color: white; padding: 4.5rem 5%; text-align: center; }
+        .hero-content { max-width: 850px; margin: auto; }
+        .hero h1 { font-size: 2.6rem; font-weight: 800; margin-bottom: 1rem; line-height: 1.2; }
+        .hero p { font-size: 1.2rem; color: #e2e8f0; margin-bottom: 2rem; font-weight: 300; }
+        .hero-badges { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; margin-top: 2rem; font-size: 0.95rem; color: #cbd5e1; }
+        .badge-item { background: rgba(255,255,255,0.12); padding: 0.4rem 1rem; border-radius: 20px; backdrop-filter: blur(5px); }
+
+        /* Section Layouts */
+        .container { max-width: 1100px; margin: auto; padding: 4rem 5%; }
+        .section-title { text-align: center; font-size: 2rem; color: var(--text-dark); margin-bottom: 0.5rem; font-weight: 800; }
+        .section-subtitle { text-align: center; color: #64748b; margin-bottom: 3rem; font-size: 1.05rem; }
+
+        /* Owner Profile Section */
+        .profile-card { background: var(--light-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; align-items: center; margin-bottom: 4rem; }
+        .profile-img-wrap { width: 100%; max-width: 320px; border-radius: 12px; overflow: hidden; margin: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.08); border: 4px solid #fff; }
+        .profile-img-wrap img { width: 100%; height: auto; display: block; object-fit: cover; }
+        .profile-text h3 { font-size: 1.6rem; color: var(--text-dark); margin-bottom: 0.5rem; }
+        .profile-text .role { color: var(--primary); font-weight: 700; margin-bottom: 1rem; display: block; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
+
+        /* Service Cards Grid */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem; }
+        .service-card { background: #ffffff; border: 1px solid var(--card-border); border-radius: 10px; padding: 1.8rem; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 20px rgba(0,0,0,0.06); }
+        .service-icon { font-size: 2rem; margin-bottom: 0.8rem; display: inline-block; }
+        .service-card h3 { font-size: 1.25rem; color: var(--text-dark); margin-bottom: 0.6rem; }
+        .service-card p { font-size: 0.95rem; color: #64748b; }
+
+        /* Project Gallery */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+        .gallery-card { background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid var(--card-border); }
+        .gallery-img-container { height: 220px; overflow: hidden; background: #f1f5f9; }
+        .gallery-img-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+        .gallery-card:hover img { transform: scale(1.05); }
+        .gallery-info { padding: 1rem; }
+        .gallery-info h4 { font-size: 1.05rem; color: var(--text-dark); margin-bottom: 0.2rem; }
+        .gallery-info p { font-size: 0.85rem; color: #64748b; }
+
+        /* Form Styling */
+        .form-section { background: var(--light-bg); border-radius: 12px; border: 1px solid var(--card-border); padding: 3rem 5%; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
         .form-group { margin-bottom: 1.2rem; }
-        label { display: block; margin-bottom: .4rem; font-weight: bold; }
-        input, textarea { width: 100%; padding: .8rem; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
-        button { background: var(--primary); color: white; border: none; padding: 1rem 2rem; font-size: 1.1rem; font-weight: bold; border-radius: 6px; cursor: pointer; width: 100%; }
-        footer { background: var(--dark); color: #ccc; text-align: center; padding: 1.5rem; font-size: .9rem; margin-top: 3rem; }
+        .form-group.full { grid-column: 1 / -1; }
+        label { display: block; font-weight: 700; color: var(--text-dark); margin-bottom: 0.4rem; font-size: 0.9rem; }
+        input, select, textarea { width: 100%; padding: 0.85rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; font-family: inherit; background: #fff; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(27,54,93,0.15); }
+
+        /* Footer */
+        footer { background: var(--secondary); color: #94a3b8; padding: 3rem 5% 2rem; font-size: 0.9rem; text-align: center; border-top: 1px solid #334155; }
+        footer strong { color: #fff; }
+        .footer-sub { margin-top: 1rem; font-size: 0.8rem; color: #64748b; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            header { flex-direction: column; text-align: center; }
+            .nav-links { width: 100%; justify-content: center; }
+        }
     </style>
 </head>
 <body>
 
+    <div class="top-bar">
+        <div>📍 Serving Local Communities & Surrounding Areas</div>
+        <div>Ready to Discuss a Project? <span>Call / Text Us Direct</span></div>
+    </div>
+
     <header>
-        <h2>T Elite Plumbing</h2>
-        <p>Licensed & Insured Plumbing Services</p>
+        <div class="logo-container">
+            <img src="logo.jpg" alt="T-Elite Plumbing Logo" class="logo-img">
+            <div>
+                <div class="brand-title">T-ELITE PLUMBING</div>
+                <div class="brand-subtitle">Custom Homes & Quality Plumbing</div>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="#services" class="btn btn-outline">Services</a>
+            <a href="#estimate" class="btn btn-primary">Request Estimate</a>
+        </div>
     </header>
 
     <section class="hero">
-        <h1>Need a Plumber Fast?</h1>
-        <p>Reliable Repairs, Drain Cleaning & Emergency Service</p>
-        <a href="tel:1234567890" class="btn-call">📞 Call Now: (123) 456-7890</a>
+        <div class="hero-content">
+            <h1>Quality Plumbing for Custom Homes & New Construction</h1>
+            <p>Specializing in custom home builds, core drilling, water softeners, water heaters, and reliable system maintenance.</p>
+            <a href="#estimate" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2.5rem;">Request Project Estimate</a>
+            
+            <div class="hero-badges">
+                <div class="badge-item">✓ Custom Homes</div>
+                <div class="badge-item">✓ New Construction</div>
+                <div class="badge-item">✓ Core Drilling</div>
+                <div class="badge-item">✓ System Maintenance</div>
+            </div>
+        </div>
     </section>
 
     <div class="container">
-        <h2>Our Services</h2>
-        <div class="services-grid">
-            <div class="card">
-                <h3>Drain Cleaning</h3>
-                <p>Clogged sinks, showers, toilets, and sewer main line clearings.</p>
+
+        <div class="profile-card">
+            <div class="profile-img-wrap">
+                <img src="professional pic.jpg" alt="T-Elite Plumbing Owner">
             </div>
-            <div class="card">
-                <h3>Water Heaters</h3>
-                <p>Fast diagnosis, repairs, and tank/tankless installations.</p>
-            </div>
-            <div class="card">
-                <h3>Leak Repair</h3>
-                <p>Quick detection and pipe fixes to protect your home from damage.</p>
-            </div>
-            <div class="card">
-                <h3>Fixtures & Fittings</h3>
-                <p>New faucet installs, toilets, disposals, and valve replacements.</p>
+            <div class="profile-text">
+                <span class="role">Quality & Craftsmanship First</span>
+                <h3>Reliable Plumbing Built to Last</h3>
+                <p>At T-Elite Plumbing, we take pride in delivering clean, precise plumbing solutions for custom home builds, renovations, and essential maintenance. From specialized core drilling and sewer lines to custom shower installations and water conditioning systems, we ensure every job is completed with care and integrity.</p>
             </div>
         </div>
 
-        <hr style="border: 0; border-top: 1px solid #ddd; margin: 3rem 0;">
+        <h2 class="section-title" id="services">Our Services</h2>
+        <p class="section-subtitle">Complete residential and new construction plumbing capabilities.</p>
 
-        <h2>Request Service or Free Estimate</h2>
-        <form action="https://api.web3forms.com/submit" method="POST">
-            <input type="hidden" name="access_key" value="fdf51691-f6fc-4030-aac9-023177c25bd0">
-            <input type="hidden" name="subject" value="🚨 NEW WEBSITE LEAD - T Elite Plumbing">
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🏡</div>
+                <h3>Custom Homes & New Builds</h3>
+                <p>Full underground rough-in, top-out piping, and finish plumbing tailored to custom architectural plans.</p>
+            </div>
 
-            <div class="form-group">
-                <label for="name">Your Name</label>
-                <input type="text" id="name" name="name" required placeholder="John Smith">
+            <div class="service-card">
+                <div class="service-icon">⚙️</div>
+                <h3>Core Drilling Services</h3>
+                <p>Precision diamond core drilling through concrete and masonry for clean pipe and drain penetrations.</p>
             </div>
-            <div class="form-group">
-                <label for="phone">Phone Number</label>
-                <input type="tel" id="phone" name="phone" required placeholder="(555) 000-0000">
+
+            <div class="service-card">
+                <div class="service-icon">💧</div>
+                <h3>Water Softeners & Filtration</h3>
+                <p>Whole-house water conditioning, hard water softening systems, and drinking water filtration installs.</p>
             </div>
-            <div class="form-group">
-                <label for="message">How can we help?</label>
-                <textarea id="message" name="message" rows="4" required placeholder="Describe the plumbing issue..."></textarea>
+
+            <div class="service-card">
+                <div class="service-icon">🔥</div>
+                <h3>Water Heaters (Standard & Tankless)</h3>
+                <p>Reliable replacement, repair, and high-efficiency tankless water heater upgrades.</p>
             </div>
-            <button type="submit">Submit Request</button>
-        </form>
+
+            <div class="service-card">
+                <div class="service-icon">🚿</div>
+                <h3>Showers, Faucets & Remodels</h3>
+                <p>Custom shower valves, body sprays, kitchen and bathroom faucet installs, and pipe relocations.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🌐</div>
+                <h3>Sewer Line Service & Repairs</h3>
+                <p>Main sewer line installs, clears, camera inspections, and underground pipe repair.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔧</div>
+                <h3>System Maintenance & Leak Repair</h3>
+                <p>Routine system checkups, preventative maintenance, and rapid leak detection/repairs.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">⚡</div>
+                <h3>Gas Piping & Line Runs</h3>
+                <p>Certified gas lines for fireplaces, outdoor BBQ kitchens, water heaters, and patio appliances.</p>
+            </div>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--card-border); margin: 4rem 0;">
+
+        <div class="form-section" id="estimate">
+            <h2 class="section-title" style="text-align: left;">Request an Estimate</h2>
+            <p class="section-subtitle" style="text-align: left; margin-bottom: 2rem;">Tell us about your project or service need, and we will get back to you promptly.</p>
+
+            <form action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="fdf51691-f6fc-4030-aac9-023177c25bd0">
+                <input type="hidden" name="subject" value="📋 NEW WEBSITE ESTIMATE REQUEST - T-Elite Plumbing">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Your Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="John Smith">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="(555) 000-0000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="john@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="service_type">Service Needed</label>
+                        <select id="service_type" name="service_type">
+                            <option value="Custom Home / New Construction">Custom Home / New Construction</option>
+                            <option value="Core Drilling">Core Drilling</option>
+                            <option value="Water Softener / Filtration">Water Softener / Filtration</option>
+                            <option value="Water Heater Service">Water Heater Service</option>
+                            <option value="Faucets / Shower / Remodel">Faucets / Shower / Remodel</option>
+                            <option value="Sewer Line Service">Sewer Line Service</option>
+                            <option value="System Maintenance / Leak Repair">System Maintenance / Leak Repair</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="message">Project Description & Details *</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Describe what you need help with..."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 1rem; margin-top: 1rem;">Submit Estimate Request</button>
+            </form>
+        </div>
+
     </div>
 
     <footer>
-        <p>&copy; T Elite Plumbing. All rights reserved.</p>
+        <p><strong>T-ELITE PLUMBING</strong> • Custom Homes, Remodels & Quality Plumbing Services</p>
+        <div class="footer-sub">&copy; T-Elite Plumbing. All rights reserved.</div>
     </footer>
 
 </body>
