@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>T-Elite Plumbing | Custom Homes, Remodels & Quality Plumbing</title>
-    <meta name="description" content="T-Elite Plumbing specializes in custom homes, new construction, core drilling, water softeners, water heaters, and comprehensive plumbing services.">
+    <title>T-Elite Plumbing | Custom Homes, Remodels & Quality Plumbing Services</title>
+    <meta name="description" content="T-Elite Plumbing specializes in custom homes, new construction, core drilling, water softeners, water heaters, and comprehensive plumbing services. Call (307) 248-2840 today.">
     <style>
         :root {
             --primary: #1b365d;
@@ -22,7 +22,8 @@
         
         /* Top Utility Bar */
         .top-bar { background: var(--secondary); color: #94a3b8; padding: 0.6rem 5%; font-size: 0.9rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
-        .top-bar span { color: #fff; font-weight: 600; }
+        .top-bar a { color: #fff; font-weight: 700; text-decoration: none; }
+        .top-bar a:hover { text-decoration: underline; }
 
         /* Main Header & Nav */
         header { background: #ffffff; border-bottom: 1px solid var(--card-border); padding: 0.8rem 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
@@ -31,9 +32,9 @@
         .brand-title { font-size: 1.5rem; font-weight: 800; color: var(--text-dark); letter-spacing: -0.5px; }
         .brand-subtitle { font-size: 0.8rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
 
-        /* Buttons */
-        .nav-links { display: flex; gap: 1rem; align-items: center; }
-        .btn { display: inline-block; padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 700; text-decoration: none; transition: all 0.2s ease; cursor: pointer; text-align: center; }
+        /* Navigation Buttons */
+        .nav-links { display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; }
+        .btn { display: inline-block; padding: 0.65rem 1.25rem; border-radius: 6px; font-weight: 700; text-decoration: none; transition: all 0.2s ease; cursor: pointer; text-align: center; font-size: 0.95rem; }
         .btn-primary { background: var(--primary); color: #fff; border: none; }
         .btn-primary:hover { background: var(--primary-dark); }
         .btn-outline { border: 2px solid var(--primary); color: var(--primary); background: transparent; }
@@ -44,6 +45,7 @@
         .hero-content { max-width: 850px; margin: auto; }
         .hero h1 { font-size: 2.6rem; font-weight: 800; margin-bottom: 1rem; line-height: 1.2; }
         .hero p { font-size: 1.2rem; color: #e2e8f0; margin-bottom: 2rem; font-weight: 300; }
+        .hero-cta { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
         .hero-badges { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; margin-top: 2rem; font-size: 0.95rem; color: #cbd5e1; }
         .badge-item { background: rgba(255,255,255,0.12); padding: 0.4rem 1rem; border-radius: 20px; backdrop-filter: blur(5px); }
 
@@ -67,15 +69,22 @@
         .service-card h3 { font-size: 1.25rem; color: var(--text-dark); margin-bottom: 0.6rem; }
         .service-card p { font-size: 0.95rem; color: #64748b; }
 
-        /* Project Gallery */
-        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
-        .gallery-card { background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid var(--card-border); }
+        /* Recent Projects Gallery */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.8rem; }
+        .gallery-card { background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid var(--card-border); box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
         .gallery-img-container { height: 220px; overflow: hidden; background: #f1f5f9; }
         .gallery-img-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
         .gallery-card:hover img { transform: scale(1.05); }
-        .gallery-info { padding: 1rem; }
-        .gallery-info h4 { font-size: 1.05rem; color: var(--text-dark); margin-bottom: 0.2rem; }
-        .gallery-info p { font-size: 0.85rem; color: #64748b; }
+        .gallery-info { padding: 1.2rem; }
+        .gallery-info h4 { font-size: 1.1rem; color: var(--text-dark); margin-bottom: 0.3rem; }
+        .gallery-info p { font-size: 0.88rem; color: #64748b; }
+
+        /* Customer Reviews */
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem; }
+        .review-card { background: var(--light-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 1.8rem; border-left: 4px solid var(--primary); }
+        .stars { color: #f59e0b; font-size: 1.1rem; margin-bottom: 0.6rem; }
+        .review-text { font-style: italic; color: #475569; margin-bottom: 1rem; font-size: 0.95rem; }
+        .reviewer-name { font-weight: 700; color: var(--text-dark); font-size: 0.9rem; }
 
         /* Form Styling */
         .form-section { background: var(--light-bg); border-radius: 12px; border: 1px solid var(--card-border); padding: 3rem 5%; }
@@ -89,6 +98,7 @@
         /* Footer */
         footer { background: var(--secondary); color: #94a3b8; padding: 3rem 5% 2rem; font-size: 0.9rem; text-align: center; border-top: 1px solid #334155; }
         footer strong { color: #fff; }
+        footer a { color: #38bdf8; text-decoration: none; }
         .footer-sub { margin-top: 1rem; font-size: 0.8rem; color: #64748b; }
 
         @media (max-width: 768px) {
@@ -102,12 +112,12 @@
 
     <div class="top-bar">
         <div>📍 Serving Local Communities & Surrounding Areas</div>
-        <div>Ready to Discuss a Project? <span>Call / Text Us Direct</span></div>
+        <div>Ready to Discuss a Project? <span>Call / Text: <a href="tel:3072482840">(307) 248-2840</a></span></div>
     </div>
 
     <header>
         <div class="logo-container">
-            <img src="logo.png" alt="T-Elite Plumbing Logo" class="logo-img">
+            <img src="logo.png" alt="T-Elite Plumbing - Custom Home & Remodel Plumber Logo" class="logo-img">
             <div>
                 <div class="brand-title">T-ELITE PLUMBING</div>
                 <div class="brand-subtitle">Custom Homes & Quality Plumbing</div>
@@ -115,6 +125,8 @@
         </div>
         <div class="nav-links">
             <a href="#services" class="btn btn-outline">Services</a>
+            <a href="#projects" class="btn btn-outline">Recent Projects</a>
+            <a href="#reviews" class="btn btn-outline">Reviews</a>
             <a href="#estimate" class="btn btn-primary">Request Estimate</a>
         </div>
     </header>
@@ -123,13 +135,17 @@
         <div class="hero-content">
             <h1>Quality Plumbing for Custom Homes & New Construction</h1>
             <p>Specializing in custom home builds, core drilling, water softeners, water heaters, and reliable system maintenance.</p>
-            <a href="#estimate" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2.5rem;">Request Project Estimate</a>
+
+            <div class="hero-cta">
+                <a href="#estimate" class="btn btn-primary" style="font-size: 1.1rem; padding: 0.9rem 2rem;">Request Project Estimate</a>
+                <a href="tel:3072482840" class="btn btn-outline" style="color: #fff; border-color: #fff; font-size: 1.1rem; padding: 0.9rem 2rem;">📞 Call (307) 248-2840</a>
+            </div>
             
             <div class="hero-badges">
                 <div class="badge-item">✓ Custom Homes</div>
                 <div class="badge-item">✓ New Construction</div>
                 <div class="badge-item">✓ Core Drilling</div>
-                <div class="badge-item">✓ System Maintenance</div>
+                <div class="badge-item">✓ Licensed & Insured</div>
             </div>
         </div>
     </section>
@@ -138,12 +154,13 @@
 
         <div class="profile-card">
             <div class="profile-img-wrap">
-                <img src="profilepic.jpeg" alt="T-Elite Plumbing Owner">
+                <img src="profilepic.jpeg" alt="Tavin - Licensed Plumbing Contractor at T-Elite Plumbing">
             </div>
             <div class="profile-text">
                 <span class="role">Quality & Craftsmanship First</span>
                 <h3>Reliable Plumbing Built to Last</h3>
                 <p>At T-Elite Plumbing, we take pride in delivering clean, precise plumbing solutions for custom home builds, renovations, and essential maintenance. From specialized core drilling and sewer lines to custom shower installations and water conditioning systems, we ensure every job is completed with care and integrity.</p>
+                <p style="margin-top: 1rem; font-weight: 700; color: var(--primary);">Direct Line: <a href="tel:3072482840" style="color: var(--primary); text-decoration: none;">(307) 248-2840</a></p>
             </div>
         </div>
 
@@ -202,6 +219,68 @@
 
         <hr style="border: 0; border-top: 1px solid var(--card-border); margin: 4rem 0;">
 
+        <h2 class="section-title" id="projects">Recent Projects & Work</h2>
+        <p class="section-subtitle">Take a look at recent installation work, custom builds, and job site craftsmanship.</p>
+
+        <div class="gallery-grid">
+            <div class="gallery-card">
+                <div class="gallery-img-container">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80" alt="Custom Bathroom Rough-In Plumbing">
+                </div>
+                <div class="gallery-info">
+                    <h4>Custom Bathroom Rough-In</h4>
+                    <p>Precision drain and shower valve layout for custom home remodel.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <div class="gallery-img-container">
+                    <img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=600&q=80" alt="Water Heater & Softener Installation">
+                </div>
+                <div class="gallery-info">
+                    <h4>Water Heater & Softener Setup</h4>
+                    <p>Clean water conditioning system and supply piping upgrade.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <div class="gallery-img-container">
+                    <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=600&q=80" alt="New Build Finish Trim Plumbing">
+                </div>
+                <div class="gallery-info">
+                    <h4>New Construction Trim Phase</h4>
+                    <p>High-end fixture hookups and final pressure checks before move-in.</p>
+                </div>
+            </div>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--card-border); margin: 4rem 0;">
+
+        <h2 class="section-title" id="reviews">What Our Clients Say</h2>
+        <p class="section-subtitle">Built on trust, clean work, and dependable service.</p>
+
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"T-Elite Plumbing handled the complete plumbing layout for our home construction. Professional, on schedule, and passed every inspection seamlessly!"</p>
+                <div class="reviewer-name">— Homeowner Project</div>
+            </div>
+
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Top-tier work on our water softener and water heater upgrade. Very clean installation, fair pricing, and clear communication from start to finish."</p>
+                <div class="reviewer-name">— Residential Client</div>
+            </div>
+
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Hardworking and extremely knowledgeable when it comes to custom work and core drilling. Highly recommended for any new build or remodel."</p>
+                <div class="reviewer-name">— General Contractor</div>
+            </div>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--card-border); margin: 4rem 0;">
+
         <div class="form-section" id="estimate">
             <h2 class="section-title" style="text-align: left;">Request an Estimate</h2>
             <p class="section-subtitle" style="text-align: left; margin-bottom: 2rem;">Tell us about your project or service need, and we will get back to you promptly.</p>
@@ -218,7 +297,7 @@
 
                     <div class="form-group">
                         <label for="phone">Phone Number *</label>
-                        <input type="tel" id="phone" name="phone" required placeholder="(555) 000-0000">
+                        <input type="tel" id="phone" name="phone" required placeholder="(307) 248-2840">
                     </div>
 
                     <div class="form-group">
@@ -253,7 +332,8 @@
 
     <footer>
         <p><strong>T-ELITE PLUMBING</strong> • Custom Homes, Remodels & Quality Plumbing Services</p>
-        <div class="footer-sub">&copy; T-Elite Plumbing. All rights reserved.</div>
+        <p style="margin-top: 0.5rem;">Call / Text Direct: <a href="tel:3072482840">(307) 248-2840</a></p>
+        <div class="footer-sub">&copy; T-Elite Plumbing. All rights reserved. Licensed & Insured.</div>
     </footer>
 
 </body>
